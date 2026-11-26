@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Shield, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { SidebarNav } from './SidebarNav';
 import { signOutAction } from '@/features/auth/actions/auth';
 import { LogOut } from 'lucide-react';
+import { BrandMark } from '@/components/brand-logo';
 
 interface MobileSidebarProps {
   role?: string | null;
@@ -44,11 +45,9 @@ export function MobileSidebar({ role }: MobileSidebarProps) {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-5 border-b border-surface-800/60">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500">
-              <Shield className="h-4 w-4 text-white" />
-            </div>
+            <BrandMark className="h-9 w-9" inverse />
             <span className="font-display text-lg font-bold text-white">
-              Cyber<span className="text-brand-400">Guard</span>
+              Cyber<span className="text-sage">Guard</span>
             </span>
           </div>
           <button

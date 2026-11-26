@@ -58,14 +58,14 @@ export default async function DashboardPage() {
   ];
 
   return (
-    <div className="flex-1 px-6 py-8 lg:px-10 max-w-7xl mx-auto w-full">
+    <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-10">
       <PageHeader
         title={`Welcome back, ${firstName}`}
         description="Here's your organization's security overview."
       />
 
       {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:mb-8 xl:grid-cols-4">
         <StatCard
           label="Team Members"
           value={memberCount}
@@ -86,18 +86,18 @@ export default async function DashboardPage() {
         />
         <StatCard
           label="Compliance Score"
-          value="–"
+          value="Not assessed"
           icon={TrendingUp}
-          note="Run an assessment first"
+          note="Complete an assessment to see your score"
           colorClass="text-violet-400"
           bgClass="bg-violet-500/10"
           borderClass="border-violet-500/20"
         />
         <StatCard
           label="Open Risks"
-          value="0"
+          value="Unavailable"
           icon={Activity}
-          note="No active risks detected"
+          note="Risk tracking data isn't available"
           colorClass="text-amber-400"
           bgClass="bg-amber-500/10"
           borderClass="border-amber-500/20"
@@ -105,53 +105,62 @@ export default async function DashboardPage() {
       </div>
 
       {/* Bottom grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 2xl:grid-cols-[minmax(0,1.65fr)_minmax(19rem,0.95fr)]">
         {/* Activity */}
-        <div className="lg:col-span-2 rounded-2xl border border-surface-800/60 bg-surface-900/80 p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-semibold text-white">Recent Activity</h2>
-            <span className="text-xs text-slate-500">{auditLogs.length} events</span>
+        <section aria-labelledby="recent-activity-heading" className="min-w-0 rounded-2xl border border-surface-700/50 bg-surface-900/80 p-4 sm:p-6">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-green-light">Workspace pulse</p>
+              <h2 id="recent-activity-heading" className="mt-1 text-base font-semibold text-white">Recent activity</h2>
+            </div>
+            <span className="rounded-full border border-surface-700/60 bg-surface-800/60 px-3 py-1 text-xs font-medium text-slate-300">
+              {auditLogs.length} {auditLogs.length === 1 ? 'event' : 'events'}
+            </span>
           </div>
           <ActivityTimeline logs={auditLogs} />
-        </div>
+        </section>
 
         {/* Quick actions */}
-        <div className="rounded-2xl border border-surface-800/60 bg-surface-900/80 p-6">
-          <h2 className="text-sm font-semibold text-white mb-4">Quick Actions</h2>
+        <section aria-labelledby="quick-actions-heading" className="min-w-0 rounded-2xl border border-surface-700/50 bg-surface-900/80 p-4 sm:p-6">
+          <div className="mb-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-green-light">Next steps</p>
+            <h2 id="quick-actions-heading" className="mt-1 text-base font-semibold text-white">Quick actions</h2>
+          </div>
           <div className="space-y-3">
             {quickActions.map(({ href, label, icon: Icon, description, disabled }) => (
               disabled ? (
                 <div
                   key={label}
-                  className="flex items-start gap-3 p-3 rounded-xl border border-surface-700/30 bg-surface-800/20 opacity-50 cursor-not-allowed"
+                  aria-disabled="true"
+                  className="flex cursor-not-allowed items-start gap-3 rounded-xl border border-surface-700/50 bg-surface-800/30 p-3 opacity-70"
                 >
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-700/50 flex-shrink-0">
-                    <Icon className="h-4 w-4 text-slate-500" />
+                    <Icon className="h-4 w-4 text-slate-400" aria-hidden />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-slate-400">{label}</p>
-                    <p className="text-xs text-slate-500 mt-0.5">{description}</p>
+                    <p className="text-sm font-medium text-slate-300">{label}</p>
+                    <p className="mt-0.5 text-xs leading-5 text-slate-400">{description}</p>
                   </div>
                 </div>
               ) : (
                 <Link
                   key={label}
                   href={href}
-                  className="flex items-start gap-3 p-3 rounded-xl border border-surface-700/30 bg-surface-800/20 hover:border-brand-500/30 hover:bg-brand-500/5 transition-all group"
+                  className="group flex items-start gap-3 rounded-xl border border-surface-700/50 bg-surface-800/30 p-3 transition-colors hover:border-green-light/40 hover:bg-surface-800/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-light"
                 >
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-700/50 group-hover:bg-brand-500/15 flex-shrink-0 transition-colors">
-                    <Icon className="h-4 w-4 text-slate-400 group-hover:text-brand-400 transition-colors" />
+                    <Icon className="h-4 w-4 text-slate-300 group-hover:text-green-light transition-colors" aria-hidden />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-white">{label}</p>
-                    <p className="text-xs text-slate-500 mt-0.5">{description}</p>
+                    <p className="mt-0.5 text-xs leading-5 text-slate-400">{description}</p>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-slate-600 group-hover:text-brand-400 transition-colors flex-shrink-0 mt-1" />
+                  <ArrowRight className="mt-1 h-4 w-4 flex-shrink-0 text-slate-500 transition-colors group-hover:text-green-light" aria-hidden />
                 </Link>
               )
             ))}
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

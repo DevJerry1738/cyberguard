@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { Shield, Bell } from 'lucide-react';
+import { Bell } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { SidebarNav } from '@/components/dashboard/SidebarNav';
 import { MobileSidebar } from '@/components/dashboard/MobileSidebar';
 import { UserDropdown } from '@/components/dashboard/UserDropdown';
+import { BrandMark } from '@/components/brand-logo';
 import { signOutAction } from '@/features/auth/actions/auth';
 import { LogOut } from 'lucide-react';
 
@@ -78,12 +79,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <aside className="hidden lg:flex flex-col w-64 bg-surface-900 border-r border-surface-800/60 flex-shrink-0">
         {/* Logo */}
         <div className="flex items-center gap-2.5 px-6 py-5 border-b border-surface-800/60">
-          <Link href="/dashboard" className="flex items-center gap-2.5 group">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 shadow-glow-sm group-hover:shadow-glow-md transition-shadow">
-              <Shield className="h-4 w-4 text-white" />
-            </div>
-            <span className="font-display text-lg font-bold text-white">
-              Cyber<span className="text-brand-400">Guard</span>
+          <Link href="/dashboard" className="flex items-center gap-2.5 rounded-lg group" aria-label="CyberGuard dashboard">
+            <BrandMark className="h-9 w-9" inverse />
+            <span className="font-display text-lg font-bold tracking-tight text-white">
+              Cyber<span className="text-sage">Guard</span>
             </span>
           </Link>
         </div>
@@ -120,11 +119,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
           {/* Mobile logo */}
           <Link href="/dashboard" className="flex items-center gap-2 lg:hidden">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-500">
-              <Shield className="h-3.5 w-3.5 text-white" />
-            </div>
+            <BrandMark className="h-8 w-8" inverse />
             <span className="font-display text-base font-bold text-white">
-              Cyber<span className="text-brand-400">Guard</span>
+              Cyber<span className="text-sage">Guard</span>
             </span>
           </Link>
 

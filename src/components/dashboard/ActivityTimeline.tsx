@@ -8,7 +8,17 @@ import {
   Settings,
   Activity,
   Trash2,
+  ClipboardCheck,
 } from 'lucide-react';
+
+function humanizeAction(action: string): string {
+  const words = action.split(/[._-]+/).filter(Boolean);
+  if (words.length === 0) return 'Activity recorded';
+  return words.map((word, index) => index === 0
+    ? word.charAt(0).toUpperCase() + word.slice(1)
+    : word
+  ).join(' ');
+}
 
 function formatRelativeTime(dateStr: string): string {
   const date = new Date(dateStr);
@@ -33,8 +43,17 @@ function getActionMeta(action: string): { label: string; icon: React.ElementType
     'member.invite': { label: 'Member invited', icon: UserPlus, color: 'text-violet-400' },
     'auth.sign_in': { label: 'User signed in', icon: LogIn, color: 'text-slate-400' },
     'settings.update': { label: 'Settings updated', icon: Settings, color: 'text-amber-400' },
+    'assessment.draft.created': { label: 'Assessment draft created', icon: ClipboardCheck, color: 'text-brand-400' },
+    'assessment.draft.auto_saved': { label: 'Assessment draft saved', icon: ClipboardCheck, color: 'text-brand-400' },
+    'assessment.draft.manual_saved': { label: 'Assessment draft saved', icon: ClipboardCheck, color: 'text-brand-400' },
+    'assessment.draft.resumed': { label: 'Assessment draft resumed', icon: ClipboardCheck, color: 'text-brand-400' },
+    'assessment.draft.discarded': { label: 'Assessment draft discarded', icon: ClipboardCheck, color: 'text-amber-400' },
+    'assessment.draft.conflict_detected': { label: 'Draft changes need review', icon: ClipboardCheck, color: 'text-amber-400' },
+    'assessment.draft.conflict_resolved': { label: 'Draft changes resolved', icon: ClipboardCheck, color: 'text-brand-400' },
+    'assessment.session.create': { label: 'Assessment session created', icon: ClipboardCheck, color: 'text-brand-400' },
+    'assessment.submitted': { label: 'Assessment submitted', icon: ClipboardCheck, color: 'text-accent-400' },
   };
-  return map[action] ?? { label: action, icon: Activity, color: 'text-slate-400' };
+  return map[action] ?? { label: humanizeAction(action), icon: Activity, color: 'text-slate-400' };
 }
 
 interface ActivityTimelineProps {
@@ -44,12 +63,14 @@ interface ActivityTimelineProps {
 export function ActivityTimeline({ logs }: ActivityTimelineProps) {
   if (logs.length === 0) {
     return (
-      <p className="text-sm text-slate-500 py-4">No activity recorded yet.</p>
+      <p className="rounded-xl border border-dashed border-surface-700/70 px-4 py-8 text-center text-sm text-slate-400">
+        No activity recorded yet.
+      </p>
     );
   }
 
   return (
-    <ul className="space-y-3">
+    <ul className="divide-y divide-surface-800/80">
       {logs.map((log) => {
         const { label, icon: Icon, color } = getActionMeta(log.action);
         const actor = log.profiles
@@ -57,15 +78,17 @@ export function ActivityTimeline({ logs }: ActivityTimelineProps) {
           : 'System';
 
         return (
-          <li key={log.id} className="flex items-start gap-3">
-            <div className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-surface-800/60 border border-surface-700/40 mt-0.5`}>
-              <Icon className={`h-3.5 w-3.5 ${color}`} />
+          <li key={log.id} className="flex min-w-0 items-start gap-3 py-3 first:pt-0 last:pb-0">
+            <div className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl border border-surface-700/50 bg-surface-800/70">
+              <Icon className={`h-4 w-4 ${color}`} aria-hidden />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm text-slate-300 leading-snug">{label}</p>
-              <p className="text-xs text-slate-500 mt-0.5">{actor}</p>
+              <p className="break-words text-sm leading-5 text-slate-200">{label}</p>
+              <p className="mt-0.5 truncate text-xs text-slate-400">{actor}</p>
             </div>
-            <span className="text-xs text-slate-500 flex-shrink-0">{formatRelativeTime(log.created_at)}</span>
+            <time dateTime={log.created_at} className="flex-shrink-0 pt-0.5 text-xs text-slate-400">
+              {formatRelativeTime(log.created_at)}
+            </time>
           </li>
         );
       })}

@@ -68,24 +68,29 @@ export default function LoginForm() {
         name="email"
         type="email"
         placeholder="you@company.com"
+        appearance="light"
+        autoComplete="username"
+        inputMode="email"
         required
         value={email}
         onChange={(event) => setEmail(event.target.value)}
+        error={errors.email}
       />
-      {errors.email ? <p className="text-sm text-rose-400">{errors.email}</p> : null}
 
       <Input
         label="Password"
         name="password"
         type="password"
         placeholder="••••••••••••"
+        appearance="light"
+        autoComplete="current-password"
         required
         value={password}
         onChange={(event) => setPassword(event.target.value)}
+        error={errors.password}
       />
-      {errors.password ? <p className="text-sm text-rose-400">{errors.password}</p> : null}
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center space-x-2">
           <Checkbox
             id="rememberMe"
@@ -93,16 +98,20 @@ export default function LoginForm() {
             checked={rememberMe}
             onCheckedChange={(checked) => setRememberMe(Boolean(checked))}
           />
-          <label htmlFor="rememberMe" className="text-sm text-slate-300">
+          <label htmlFor="rememberMe" className="text-sm text-secondary-strong">
             Remember me
           </label>
         </div>
-        <Link href="/forgot-password" className="text-sm text-brand-400 hover:underline">
+        <Link href="/forgot-password" className="text-sm font-medium text-teal underline-offset-4 hover:underline">
           Forgot password?
         </Link>
       </div>
 
-      {serverError ? <p className="text-sm text-rose-400">{serverError}</p> : null}
+      {serverError ? (
+        <p role="alert" className="rounded-xl border border-danger-text/20 bg-[#F9ECEA] px-4 py-3 text-sm text-danger-text">
+          {serverError}
+        </p>
+      ) : null}
 
       <Button type="submit" variant="primary" size="lg" className="w-full" disabled={isLoading}>
         {isLoading ? 'Signing in…' : 'Sign In'}
