@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ClipboardCheck, BarChart3, ShieldCheck, ScrollText,
-  Users2, Bell, FileBarChart2, Globe, ArrowRight,
+  ArrowRight,
+  BarChart3,
+  ClipboardCheck,
+  ScrollText,
+  ShieldCheck,
+  Users2,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { CTASection } from "@/components/marketing/cta-section";
 
 export const metadata: Metadata = {
@@ -17,154 +19,104 @@ export const metadata: Metadata = {
 
 const featureGroups = [
   {
-    label: "Assessment Engine",
-    color: "brand",
+    label: "Available",
     Icon: ClipboardCheck,
-    headline: "Structure your security assessments",
+    title: "Security assessments",
     description:
-      "Build assessment templates, organize questions by security domain, assign sessions, save drafts, and follow completion progress. Evidence uploads and pre-populated framework libraries are not currently confirmed as available.",
-    capabilities: [
-      "Custom assessment template and question builder",
-      "Assessment session assignments",
-      "Draft saving and resume workflow",
-      "Assessment completion progress",
-      "Review and submission flow",
-    ],
+      "Create templates, organise questions by security domain, assign sessions, save drafts, and track assessment progress.",
+    details: ["Template and question builder", "Session assignments", "Draft, resume, review, and submit"],
+    available: true,
   },
   {
-    label: "Risk Intelligence",
-    color: "rose",
-    Icon: BarChart3,
-    headline: "Understand and prioritise your threats",
-    description:
-      "Risk register, likelihood-and-impact scoring, recommendations, and remediation management are planned capabilities; they are not currently available in the app.",
-    capabilities: [
-      "Planned risk register",
-      "Planned likelihood-and-impact scoring",
-      "Planned severity and trend views",
-      "Planned remediation ownership",
-      "Planned risk recommendations",
-    ],
-  },
-  {
-    label: "Compliance Tracking",
-    color: "accent",
-    Icon: ShieldCheck,
-    headline: "Know your compliance score at all times",
-    description:
-      "Calculated cross-framework compliance scores and audit-readiness analytics are planned. Assessment progress is available, but it is not a certification or compliance attestation.",
-    capabilities: [
-      "Planned compliance score calculations",
-      "Planned control gap analysis",
-      "Planned cross-framework mapping",
-      "Planned compliance history",
-      "Planned audit-readiness exports",
-    ],
-  },
-  {
-    label: "Audit & Governance",
-    color: "amber",
-    Icon: ScrollText,
-    headline: "Prove accountability to anyone who asks",
-    description:
-      "Selected application actions create timestamped activity records. Full event coverage, append-only enforcement, audit search, and export are not yet verified or available.",
-    capabilities: [
-      "Selected activity event records",
-      "Recent activity on the dashboard",
-      "Planned dedicated audit viewer and export",
-    ],
-  },
-  {
-    label: "Team & Organisation",
-    color: "purple",
+    label: "Available",
     Icon: Users2,
-    headline: "Collaborate across your entire organisation",
+    title: "Team and organisation",
     description:
-      "Manage organization members, invitations, roles, and departments. Verify role and department boundaries for each workflow before relying on them.",
-    capabilities: [
-      "Organization membership and invitation flows",
-      "Role definitions and assignment",
-      "Department management",
-      "Assessment session assignment",
-      "Role/tenant access verification remains ongoing",
-      "Multi-organization support is not confirmed",
-    ],
+      "Manage organisation members, invitations, roles, and departments. Verify role boundaries for each workflow before relying on them.",
+    details: ["Membership and invitations", "Role definitions", "Department management"],
+    available: true,
+  },
+  {
+    label: "Available in part",
+    Icon: ScrollText,
+    title: "Activity history",
+    description:
+      "Selected application actions create timestamped activity records. Full event coverage, append-only enforcement, and audit export are not confirmed.",
+    details: ["Selected activity events", "Recent dashboard activity", "Full audit viewer not available"],
+    available: true,
+  },
+  {
+    label: "Roadmap",
+    Icon: BarChart3,
+    title: "Risk management",
+    description:
+      "Risk registry, likelihood-and-impact scoring, recommendations, and remediation management are planned, not currently available.",
+    details: ["Planned risk register", "Planned scoring and severity", "Planned remediation workflows"],
+    available: false,
+  },
+  {
+    label: "Roadmap",
+    Icon: ShieldCheck,
+    title: "Compliance analytics",
+    description:
+      "Calculated cross-framework scores and audit-readiness analytics are planned. Assessment progress is not a certification or compliance attestation.",
+    details: ["Planned control mapping", "Planned compliance calculations", "Planned reporting"],
+    available: false,
   },
 ];
-
-const colorMap: Record<string, { Icon: string; badge: string; border: string }> = {
-  brand:  { Icon: "text-brand-400",  badge: "bg-brand-500/10  text-brand-400  border-brand-500/20",  border: "border-brand-500/20"  },
-  rose:   { Icon: "text-rose-400",   badge: "bg-rose-500/10   text-rose-400   border-rose-500/20",   border: "border-rose-500/20"   },
-  accent: { Icon: "text-accent-400", badge: "bg-accent-500/10 text-accent-400 border-accent-500/20", border: "border-accent-500/20" },
-  amber:  { Icon: "text-amber-400",  badge: "bg-amber-500/10  text-amber-400  border-amber-500/20",  border: "border-amber-500/20"  },
-  purple: { Icon: "text-purple-400", badge: "bg-purple-500/10 text-purple-400 border-purple-500/20", border: "border-purple-500/20" },
-};
 
 export default function FeaturesPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 text-center overflow-hidden" aria-labelledby="features-page-heading">
-        <div className="absolute inset-0 grid-bg pointer-events-none" aria-hidden />
-        <div className="absolute inset-x-0 top-0 h-96 bg-hero-gradient pointer-events-none" aria-hidden />
-        <div className="container-wide relative z-10 max-w-3xl mx-auto">
-          <Badge variant="brand" className="mb-6 text-xs">Platform Capabilities</Badge>
-          <h1 id="features-page-heading" className="font-display text-5xl sm:text-6xl font-bold text-white leading-tight mb-6">
-            Assessment workflows for your security programme
-          </h1>
-          <p className="text-lg text-slate-400 leading-relaxed mb-8">
-            CyberGuard currently focuses on assessment and organization workflows. Risk management,
-            calculated compliance analytics, and report generation are roadmap capabilities.
-          </p>
-          <Link href="/register">
-            <Button size="lg" variant="primary" className="gap-2">
-              Start for free <ArrowRight className="h-4 w-4" aria-hidden />
-            </Button>
-          </Link>
+      <section className="bg-ivory px-4 pb-14 pt-32 sm:px-6 sm:pb-20 lg:px-8" aria-labelledby="features-page-heading">
+        <div className="container-wide grid items-end gap-8 lg:grid-cols-[1fr_.7fr]">
+          <div className="max-w-3xl">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-teal">Platform capabilities</p>
+            <h1 id="features-page-heading" className="font-display text-[clamp(2.6rem,5vw,4.25rem)] font-bold leading-[1.06] tracking-[-0.04em] text-ink">
+              Assessment workflows, clearly organised
+            </h1>
+          </div>
+          <div className="max-w-xl lg:justify-self-end">
+            <p className="text-base leading-7 text-secondary sm:text-[17px]">
+              CyberGuard currently focuses on organisation and assessment workflows. Risk management, calculated compliance analytics, and report generation remain roadmap capabilities.
+            </p>
+            <Link href="/register" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-teal hover:underline">
+              Create a workspace <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Feature groups */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-24" aria-label="Feature details">
-        <div className="container-wide max-w-5xl mx-auto space-y-24">
-          {featureGroups.map(({ label, color, Icon, headline, description, capabilities }, i) => {
-            const c = colorMap[color];
-            const isEven = i % 2 === 0;
-            return (
-              <div key={label} className={`flex flex-col gap-12 lg:flex-row lg:items-center ${isEven ? "" : "lg:flex-row-reverse"}`}>
-                {/* Text */}
-                <div className="lg:w-1/2 space-y-5">
-                  <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${c.badge}`}>
-                    <Icon className="h-3.5 w-3.5" aria-hidden />
-                    {label}
-                  </span>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-white leading-snug">{headline}</h2>
-                  <p className="text-slate-400 leading-relaxed">{description}</p>
-                  <ul className="space-y-2.5 pt-2">
-                    {capabilities.map((cap) => (
-                      <li key={cap} className="flex items-start gap-2.5 text-sm text-slate-300">
-                        <ShieldCheck className={`h-4 w-4 flex-shrink-0 mt-0.5 ${c.Icon}`} aria-hidden />
-                        {cap}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Visual card */}
-                <div className="lg:w-1/2">
-                  <div className={`rounded-2xl border ${c.border} bg-surface-900/60 p-8 h-60 flex items-center justify-center`}>
-                    <div className="flex flex-col items-center gap-4 opacity-60">
-                      <Icon className={`h-16 w-16 ${c.Icon}`} aria-hidden />
-                      <p className="text-sm text-slate-500 text-center max-w-xs">{headline}</p>
-                    </div>
-                  </div>
-                </div>
+      <section className="bg-white px-4 pb-24 sm:px-6 lg:px-8" aria-label="Feature details">
+        <div className="container-wide grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {featureGroups.map(({ label, Icon, title, description, details, available }, index) => (
+            <article
+              key={title}
+              className={`flex flex-col rounded-xl border border-line bg-[#FDFDFC] p-6 sm:p-7 ${index < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-sage-border bg-sage-wash text-teal">
+                  <Icon className="h-5 w-5" aria-hidden />
+                </span>
+                <span className={`inline-flex min-h-7 items-center gap-2 rounded-full border px-3 text-xs font-bold ${available ? "border-sage-border bg-sage-surface text-teal" : "border-[#E6D6BD] bg-[#F8F1E7] text-[#79562E]"}`}>
+                  <span className={`h-1.5 w-1.5 rounded-full ${available ? "bg-green" : "bg-[#C18B4B]"}`} aria-hidden />
+                  {label}
+                </span>
               </div>
-            );
-          })}
+              <h2 className="mt-6 font-display text-[19px] font-bold leading-7 text-ink">{title}</h2>
+              <p className="mt-3 text-[15px] leading-6 text-secondary">{description}</p>
+              <ul className="mt-6 space-y-3 border-t border-line pt-5">
+                {details.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm leading-5 text-secondary-strong">
+                    <span className={`mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full ${available ? "bg-green" : "bg-[#C18B4B]"}`} aria-hidden />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </section>
-
       <CTASection />
     </>
   );

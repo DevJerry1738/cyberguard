@@ -10,11 +10,11 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", children, ...props }, ref) => {
     const base =
-      "inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-950 disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap";
+      "inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap";
 
     const variants = {
       primary:
-        "bg-brand-500 text-white hover:bg-brand-600 shadow-glow-sm hover:shadow-glow-md active:scale-[0.98]",
+        "bg-[#285B63] text-white hover:bg-[#214B52] shadow-sm active:scale-[0.98]",
       secondary:
         "bg-surface-800 text-slate-100 border border-surface-700 hover:bg-surface-700 hover:border-surface-600 active:scale-[0.98]",
       ghost:

@@ -16,7 +16,6 @@ const features = [
     description:
       "Create assessment templates, organize questions by security domain, assign sessions, save drafts, and track completion progress.",
     benefits: ["Template and question builder", "Draft and resume workflow", "Session progress tracking"],
-    color: "brand",
   },
   {
     Icon: BarChart3,
@@ -25,7 +24,6 @@ const features = [
     description:
       "A risk register, likelihood-and-impact scoring, and remediation workflows are planned for a future release.",
     benefits: ["Planned risk registry", "Planned severity scoring", "Planned remediation tracking"],
-    color: "accent",
   },
   {
     Icon: ShieldCheck,
@@ -34,7 +32,6 @@ const features = [
     description:
       "Cross-framework control mapping, calculated compliance scores, and executive readiness analytics are planned capabilities.",
     benefits: ["Planned control mapping", "Planned compliance scoring", "Planned readiness reports"],
-    color: "purple",
   },
   {
     Icon: ScrollText,
@@ -43,70 +40,55 @@ const features = [
     description:
       "Selected organization and assessment actions are recorded and recent activity is visible in the dashboard. A full audit viewer and append-only assurance are not yet available.",
     benefits: ["Selected activity events", "Recent dashboard activity", "Audit viewer planned"],
-    color: "amber",
   },
   {
     Icon: Users2,
     title: "Team Management",
-    tag: "Organisation",
+    tag: "Available",
     description:
       "Manage organization members, invitations, roles, and departments. Assessment assignment is available; department-scoped permissions require further verification.",
     benefits: ["Member invitations", "Organization roles", "Department management"],
-    color: "rose",
   },
 ];
 
-const colorMap: Record<string, { bg: string; border: string; text: string; badge: string }> = {
-  brand:  { bg: "bg-brand-500/10",  border: "border-brand-500/20",  text: "text-brand-400",  badge: "bg-brand-500/10  text-brand-400  border-brand-500/20" },
-  accent: { bg: "bg-accent-500/10", border: "border-accent-500/20", text: "text-accent-400", badge: "bg-accent-500/10 text-accent-400 border-accent-500/20" },
-  purple: { bg: "bg-purple-500/10", border: "border-purple-500/20", text: "text-purple-400", badge: "bg-purple-500/10 text-purple-400 border-purple-500/20" },
-  amber:  { bg: "bg-amber-500/10",  border: "border-amber-500/20",  text: "text-amber-400",  badge: "bg-amber-500/10  text-amber-400  border-amber-500/20" },
-  rose:   { bg: "bg-rose-500/10",   border: "border-rose-500/20",   text: "text-rose-400",   badge: "bg-rose-500/10   text-rose-400   border-rose-500/20" },
-};
-
 export function FeaturesSection() {
   return (
-    <section
-      className="section-padding bg-surface-950"
-      aria-labelledby="features-heading"
-    >
+    <section className="bg-ink px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28" aria-labelledby="features-heading">
       <div className="container-wide">
-        {/* Heading */}
-        <div className="max-w-2xl mx-auto text-center mb-16">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-400 mb-3">Platform Capabilities</p>
-          <h2 id="features-heading" className="font-display text-4xl sm:text-5xl font-bold text-white mb-4">
-            Everything your security team needs
+        <div className="mb-12 max-w-2xl sm:mb-14">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-green-light">Platform capabilities</p>
+          <h2 id="features-heading" className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-white sm:text-[40px] lg:text-[42px]">
+            A focused assessment workspace
           </h2>
-          <p className="text-lg text-slate-400 leading-relaxed">
+          <p className="mt-5 text-base leading-7 text-[#CBD6DA] sm:text-[17px]">
             Start with structured assessments and organization workflows. Risk analytics and report generation are on the roadmap.
           </p>
         </div>
 
         {/* Feature cards grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map(({ Icon, title, tag, description, benefits, color }) => {
-            const c = colorMap[color];
+          {features.map(({ Icon, title, tag, description, benefits }) => {
+            const available = tag === "Available";
             return (
               <article
                 key={title}
-                className="group flex flex-col rounded-2xl border border-surface-700/60 bg-surface-900/60 p-6 hover:border-surface-600/80 transition-all duration-300 card-hover"
+                className="group flex min-h-[300px] flex-col rounded-xl border border-[#36505D] bg-[#203744] p-6 transition duration-200 hover:-translate-y-0.5 hover:border-green-light sm:p-7"
               >
-                <div className="flex items-start justify-between mb-5">
-                  <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${c.bg} border ${c.border}`}>
-                    <Icon className={`h-6 w-6 ${c.text}`} aria-hidden />
+                <div className="mb-6 flex items-start justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-green-light/35 bg-[#2A4A56]">
+                    <Icon className="h-5 w-5 text-sage" aria-hidden />
                   </div>
-                  <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${c.badge}`}>
+                  <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-bold ${available ? "border-green-light/40 bg-green/15 text-sage" : "border-[#C18B4B]/40 bg-[#C18B4B]/10 text-[#F0D39D]"}`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${available ? "bg-green-light" : "bg-[#C18B4B]"}`} aria-hidden />
                     {tag}
                   </span>
                 </div>
-
-                <h3 className="font-display text-lg font-semibold text-white mb-2">{title}</h3>
-                <p className="text-sm text-slate-400 leading-relaxed mb-5 flex-1">{description}</p>
-
-                <ul className="mb-5 space-y-1.5">
+                <h3 className="mb-3 font-display text-[19px] font-bold leading-7 text-white">{title}</h3>
+                <p className="mb-5 flex-1 text-[15px] leading-6 text-[#CBD6DA]">{description}</p>
+                <ul className="mb-6 space-y-2">
                   {benefits.map((b) => (
-                    <li key={b} className="flex items-center gap-2 text-xs text-slate-400">
-                      <ShieldCheck className={`h-3.5 w-3.5 flex-shrink-0 ${c.text}`} aria-hidden />
+                    <li key={b} className="flex items-start gap-2 text-[13px] leading-5 text-[#D8E0E3]">
+                      <ShieldCheck className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-green-light" aria-hidden />
                       {b}
                     </li>
                   ))}
@@ -114,7 +96,7 @@ export function FeaturesSection() {
 
                 <Link
                   href="/features"
-                  className={`inline-flex items-center gap-1.5 text-sm font-medium ${c.text} hover:gap-2.5 transition-all`}
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sage transition-all hover:gap-2.5 hover:text-white"
                   aria-label={`Learn more about ${title}`}
                 >
                   Learn more <ArrowRight className="h-3.5 w-3.5" aria-hidden />

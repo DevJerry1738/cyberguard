@@ -1,46 +1,24 @@
 import Link from "next/link";
-import { ArrowRight, Calendar } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function CTASection() {
   return (
-    <section
-      className="section-padding"
-      aria-labelledby="cta-heading"
-    >
+    <section className="bg-ivory px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8 lg:pb-28" aria-labelledby="cta-heading">
       <div className="container-wide">
-        <div className="relative overflow-hidden rounded-3xl border border-brand-500/20 bg-gradient-to-br from-surface-900 via-surface-800 to-surface-900 p-12 sm:p-16 text-center">
-          {/* Decorative glow */}
-          <div className="absolute inset-0 bg-cta-gradient pointer-events-none" aria-hidden />
-          <div className="absolute -top-px left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-brand-500/50 to-transparent" aria-hidden />
-
-          <div className="relative z-10 max-w-2xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-400 mb-4">Get Started Today</p>
-            <h2 id="cta-heading" className="font-display text-4xl sm:text-5xl font-bold text-white mb-5 leading-tight">
-              Start your security journey with confidence
+        <div className="grid items-center gap-8 rounded-2xl border border-teal bg-ink px-6 py-12 sm:px-10 lg:grid-cols-[1fr_auto] lg:px-14 lg:py-14">
+          <div className="max-w-2xl">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-green-light">Get started</p>
+            <h2 id="cta-heading" className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-white sm:text-[40px]">
+              Give your assessments a clearer home
             </h2>
-            <p className="text-lg text-slate-400 mb-8 leading-relaxed">
-              Create an organization workspace and explore structured assessment templates and progress tracking.
+            <p className="mt-4 max-w-xl text-[16px] leading-7 text-[#CBD6DA]">
+              Create an organisation workspace and explore structured assessment templates and progress tracking.
             </p>
-
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link href="/register">
-                <Button size="xl" variant="primary" className="gap-2">
-                  Create a workspace
-                  <ArrowRight className="h-5 w-5" aria-hidden />
-                </Button>
-              </Link>
-              <Link href="/contact">
-                <Button size="xl" variant="secondary" className="gap-2">
-                  <Calendar className="h-4 w-4" aria-hidden />
-                  Contact the team
-                </Button>
-              </Link>
-            </div>
-
-            <p className="mt-6 text-xs text-slate-500">
-              Current product scope and commercial terms are subject to confirmation.
-            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <Link href="/register"><Button size="lg" className="h-12 rounded-lg px-6">Create a workspace <ArrowRight className="h-4 w-4" aria-hidden /></Button></Link>
+            <Link href="/contact"><Button variant="secondary" size="lg" className="h-12 rounded-lg border-green-light/40 bg-transparent px-6 text-white hover:bg-white/10">Contact the team</Button></Link>
           </div>
         </div>
       </div>

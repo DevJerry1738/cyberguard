@@ -42,21 +42,18 @@ const faqItems = [
 
 export function FAQSection() {
   return (
-    <section
-      className="section-padding border-t border-surface-800/60"
-      aria-labelledby="faq-heading"
-    >
+    <section className="border-t border-line bg-ivory px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28" aria-labelledby="faq-heading">
       <div className="container-wide">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
           {/* Left: heading */}
           <div className="lg:col-span-1">
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-400 mb-3">FAQ</p>
-            <h2 id="faq-heading" className="font-display text-4xl font-bold text-white mb-4">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-teal">FAQ</p>
+            <h2 id="faq-heading" className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[40px]">
               Common questions
             </h2>
-            <p className="text-slate-400 text-sm leading-relaxed">
+            <p className="text-[15px] leading-6 text-secondary">
               Can&rsquo;t find what you&rsquo;re looking for?{" "}
-              <a href="/contact" className="text-brand-400 hover:underline">
+              <a href="/contact" className="font-semibold text-teal hover:underline">
                 Send us a message
               </a>{" "}
               and the project team can provide current information.

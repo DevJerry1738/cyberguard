@@ -2,45 +2,26 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Shield, Globe, Mail } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 
 const footerLinks = {
   Product: [
-    { label: "Features",    href: "/features" },
-    { label: "Pricing",     href: "/pricing" },
-    { label: "Changelog",   href: "#" },
-    { label: "Roadmap",     href: "#" },
+    { label: "Features", href: "/features" },
+    { label: "Pricing", href: "/pricing" },
   ],
   Company: [
-    { label: "About",       href: "/about" },
-    { label: "Blog",        href: "#" },
-    { label: "Careers",     href: "#" },
-    { label: "Contact",     href: "/contact" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
   ],
-  Resources: [
-    { label: "Documentation", href: "#" },
-    { label: "API Reference",  href: "#" },
-    { label: "Security Guide", href: "#" },
-    { label: "Status",         href: "#" },
-  ],
-  Legal: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms of Service", href: "#" },
-    { label: "Cookie Policy",  href: "#" },
-    { label: "Security",       href: "#" },
+  Account: [
+    { label: "Sign in", href: "/login" },
+    { label: "Create a workspace", href: "/register" },
   ],
 };
-
-const socials = [
-  { label: "Website", href: "#", Icon: Globe },
-  { label: "Email", href: "#", Icon: Mail },
-  { label: "Support", href: "#", Icon: Shield },
-];
 
 export function Footer() {
   const pathname = usePathname();
 
-  // Hide footer on app/auth/onboarding routes
   const hideFooter =
     pathname.startsWith("/dashboard") ||
     pathname.startsWith("/onboarding") ||
@@ -54,51 +35,26 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t border-surface-800/60 bg-surface-950" role="contentinfo">
-      {/* Main footer grid */}
-      <div className="container-wide px-4 sm:px-6 lg:px-8 pt-16 pb-10">
-        <div className="grid grid-cols-2 gap-10 lg:grid-cols-6">
-          {/* Brand column */}
-          <div className="col-span-2">
-            <Link href="/" className="flex items-center gap-2.5 mb-4 w-fit" aria-label="CyberGuard Home">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500">
-                <Shield className="h-4 w-4 text-white" aria-hidden />
-              </div>
-              <span className="font-display text-lg font-bold text-white">
-                Cyber<span className="text-brand-400">Guard</span>
-              </span>
-            </Link>
-            <p className="text-sm leading-relaxed text-slate-400 max-w-xs">
-              Enterprise-grade cybersecurity compliance and risk assessment platform
-              helping organizations build and maintain a stronger security posture.
+    <footer className="border-t border-[#36505D] bg-ink text-white" role="contentinfo">
+      <div className="container-wide px-4 pb-10 pt-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
+          <div className="col-span-2 md:col-span-1">
+            <div className="mb-4 w-fit"><BrandLogo inverse /></div>
+            <p className="max-w-xs text-sm leading-6 text-[#CBD6DA]">
+              A workspace for organising cybersecurity assessments, team workflows, and progress.
             </p>
-            {/* Social links */}
-            <div className="mt-6 flex gap-3">
-              {socials.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-surface-700 text-slate-400 transition-all hover:border-brand-500/40 hover:bg-brand-500/10 hover:text-brand-400"
-                >
-                  <Icon className="h-4 w-4" aria-hidden />
-                </a>
-              ))}
-            </div>
           </div>
-
-          {/* Link columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h3 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-500">
+              <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-green-light">
                 {category}
-              </h3>
-              <ul className="space-y-2.5" role="list">
+              </h2>
+              <ul className="space-y-3" role="list">
                 {links.map(({ label, href }) => (
                   <li key={label}>
                     <Link
                       href={href}
-                      className="text-sm text-slate-400 hover:text-white transition-colors duration-150"
+                      className="inline-flex min-h-8 items-center text-sm text-[#D8E0E3] transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-light"
                     >
                       {label}
                     </Link>
@@ -109,17 +65,11 @@ export function Footer() {
           ))}
         </div>
       </div>
-
-      {/* Bottom bar */}
-      <div className="border-t border-surface-800/60">
-        <div className="container-wide flex flex-col items-center justify-between gap-4 px-4 py-5 sm:flex-row sm:px-6 lg:px-8">
-          <p className="text-xs text-slate-500">
-            &copy; {new Date().getFullYear()} CyberGuard, Inc. All rights reserved.
+      <div className="border-t border-[#36505D]">
+        <div className="container-wide px-4 py-5 sm:px-6 lg:px-8">
+          <p className="text-xs text-[#CBD6DA]">
+            &copy; {new Date().getFullYear()} CyberGuard. All rights reserved.
           </p>
-          <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-accent-500 animate-pulse-slow" aria-hidden />
-            <span className="text-xs text-slate-500">All systems operational</span>
-          </div>
         </div>
       </div>
     </footer>

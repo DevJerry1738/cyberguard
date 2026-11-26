@@ -41,37 +41,28 @@ const painPoints = [
 
 export function WhyCyberGuardSection() {
   return (
-    <section
-      className="section-padding"
-      aria-labelledby="why-heading"
-    >
+    <section className="bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28" aria-labelledby="why-heading">
       <div className="container-wide">
-        {/* Heading */}
-        <div className="max-w-2xl mb-16">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-400 mb-3">The Problem</p>
-          <h2 id="why-heading" className="font-display text-4xl sm:text-5xl font-bold text-white leading-tight mb-4">
-            Security compliance is complex.{" "}
-            <span className="text-gradient">Start with a structured assessment.</span>
+        <div className="mb-12 max-w-3xl sm:mb-14">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-teal">The problem</p>
+          <h2 id="why-heading" className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[40px] lg:text-[42px]">
+            Security compliance is complex. Start with a structured assessment.
           </h2>
-          <p className="text-lg text-slate-400 leading-relaxed">
-            Most organizations manage cybersecurity with outdated spreadsheets, siloed
-            tools, and reactive processes — leaving them exposed to risks they don't
-            even know exist.
+          <p className="mt-5 max-w-2xl text-base leading-7 text-secondary sm:text-[17px]">
+            Most organisations manage security across spreadsheets, disconnected tools and reactive processes.
           </p>
         </div>
-
-        {/* Pain point cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
           {painPoints.map(({ Icon, title, description }, i) => (
             <div
               key={title}
-              className="group rounded-2xl border border-surface-700/60 bg-surface-900/60 p-6 hover:border-brand-500/30 hover:bg-surface-800/60 transition-all duration-300 card-hover"
+              className={`rounded-xl border border-line bg-[#FDFDFC] p-6 transition duration-200 hover:-translate-y-0.5 hover:border-[#BCD1CB] hover:shadow-[0_12px_30px_rgba(23,45,61,.06)] ${i < 3 ? "lg:col-span-4" : "lg:col-span-6"}`}
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 mb-5 group-hover:bg-brand-500/20 transition-colors">
-                <Icon className="h-5 w-5 text-brand-400" aria-hidden />
+              <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-lg border border-sage bg-sage-wash">
+                <Icon className="h-5 w-5 text-teal" aria-hidden />
               </div>
-              <h3 className="font-display text-base font-semibold text-white mb-2">{title}</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">{description}</p>
+              <h3 className="font-display text-[17px] font-bold leading-6 text-ink">{title}</h3>
+              <p className="mt-3 text-[15px] leading-6 text-secondary">{description}</p>
             </div>
           ))}
         </div>

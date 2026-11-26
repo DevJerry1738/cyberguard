@@ -1,66 +1,25 @@
-const testimonials = [
-  {
-    quote:
-      "An organization could use assessment templates and draft saving to structure its compliance work. Evidence collection and automated scoring are planned capabilities.",
-    name: "Illustrative example",
-    title: "Potential assessment workflow",
-    company: "Not a customer testimonial",
-    initials: "EX",
-  },
-  {
-    quote:
-      "A team can invite collaborators, manage organization roles, and work through assessment sessions in one workspace. Report generation is planned.",
-    name: "Illustrative example",
-    title: "Potential team workflow",
-    company: "Not a customer testimonial",
-    initials: "EX",
-  },
-  {
-    quote:
-      "Security domains, template questions, and session progress provide a starting point for organizing assessment work. Risk registers and compliance reports are planned.",
-    name: "Illustrative example",
-    title: "Potential organization workflow",
-    company: "Not a customer testimonial",
-    initials: "EX",
-  },
+const scenarios = [
+  { number: "01", title: "Assessment preparation", description: "An organisation builds a template, assigns a session and prepares the team for a structured review." },
+  { number: "02", title: "Collaborative completion", description: "Team members save responses as drafts and return to complete the session during their normal workflow." },
+  { number: "03", title: "Progress review", description: "A reviewer checks session progress and completes the available review and submission flow." },
 ];
 
 export function TestimonialsSection() {
   return (
-    <section
-      className="section-padding border-t border-surface-800/60"
-      aria-labelledby="testimonials-heading"
-    >
+    <section className="border-t border-line bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28" aria-labelledby="scenarios-heading">
       <div className="container-wide">
-        <div className="max-w-xl mx-auto text-center mb-14">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-400 mb-3">Illustrative Scenarios</p>
-          <h2 id="testimonials-heading" className="font-display text-4xl sm:text-5xl font-bold text-white mb-3">
-            Example assessment workflows
-          </h2>
-          <p className="text-sm text-slate-500 italic">
-            These are product scenarios, not customer testimonials or verified outcomes.
-          </p>
+        <div className="mb-12 max-w-2xl sm:mb-14">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-teal">Illustrative scenarios</p>
+          <h2 id="scenarios-heading" className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[40px] lg:text-[42px]">What a focused assessment workflow looks like</h2>
+          <p className="mt-5 text-[15px] leading-6 text-secondary">Potential workflows, not customer results or verified testimonials.</p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {testimonials.map(({ quote, name, title, company, initials }) => (
-            <blockquote
-              key={name}
-              className="group flex flex-col rounded-2xl border border-surface-700/60 bg-surface-900/60 p-7 hover:border-brand-500/25 hover:bg-surface-800/60 transition-all duration-300 card-hover"
-            >
-              <p className="mt-5 mb-6 text-sm text-slate-300 leading-relaxed flex-1">
-                &ldquo;{quote}&rdquo;
-              </p>
-              <footer className="flex items-center gap-3">
-                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand-500/20 border border-brand-500/30 font-display text-sm font-bold text-brand-400">
-                  {initials}
-                </div>
-                <div>
-                  <cite className="text-sm font-semibold text-white not-italic">{name}</cite>
-                  <p className="text-xs text-slate-500">{title}, {company}</p>
-                </div>
-              </footer>
-            </blockquote>
+        <div className="grid overflow-hidden rounded-xl border border-line md:grid-cols-3">
+          {scenarios.map((scenario) => (
+            <article key={scenario.number} className="border-b border-line p-6 last:border-b-0 md:border-b-0 md:border-r md:p-8 md:last:border-r-0">
+              <span className="font-display text-xs font-bold tracking-[0.16em] text-green">{scenario.number}</span>
+              <h3 className="mt-5 font-display text-[18px] font-bold text-ink">{scenario.title}</h3>
+              <p className="mt-3 text-[15px] leading-6 text-secondary">{scenario.description}</p>
+            </article>
           ))}
         </div>
       </div>

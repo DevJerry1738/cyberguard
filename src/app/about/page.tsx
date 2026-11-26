@@ -1,121 +1,90 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Shield, Target, Heart, Users2, Globe } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { ClipboardCheck, Eye, Users2 } from "lucide-react";
 import { CTASection } from "@/components/marketing/cta-section";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about CyberGuard — our mission to make enterprise-grade cybersecurity compliance accessible to every organisation, and the values that guide our team.",
+    "Learn about CyberGuard's focus on clear, collaborative cybersecurity assessment workflows.",
   alternates: { canonical: "/about" },
 };
 
-const values = [
-  { Icon: Shield,  title: "Security Without Compromise",  description: "We hold ourselves to the same standards we help you achieve. Security is in every line of code we write." },
-  { Icon: Target,  title: "Clarity Over Complexity",      description: "Compliance doesn't have to be overwhelming. We translate complexity into clear, actionable steps every team can follow." },
-  { Icon: Heart,   title: "Customer Obsession",           description: "Our north star is customer success. We measure ourselves by the security outcomes our customers achieve." },
-  { Icon: Users2,  title: "Team-First Culture",           description: "The best security programmes are collaborative. CyberGuard is designed to bring every stakeholder into the process." },
-  { Icon: Globe,   title: "Accessible Security",          description: "Enterprise-grade security tools shouldn't require an enterprise budget. We believe every organisation deserves protection." },
-];
-
-const stats = [
-  { value: "2026",  label: "Founded" },
-  { value: "100+",  label: "Beta Customers" },
-  { value: "5",     label: "Frameworks Supported" },
-  { value: "SOC 2", label: "Compliance Target" },
+const principles = [
+  {
+    Icon: ClipboardCheck,
+    title: "Structure over spreadsheets",
+    description:
+      "Templates, questions, assignments, and drafts bring assessment work into a single, organised process.",
+  },
+  {
+    Icon: Users2,
+    title: "Designed for collaboration",
+    description:
+      "Organisation and team workflows help members contribute to assessment work in one workspace.",
+  },
+  {
+    Icon: Eye,
+    title: "Clear about current scope",
+    description:
+      "Available workflows are distinguished from planned capabilities, so teams can understand what the product does today.",
+  },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden" aria-labelledby="about-heading">
-        <div className="absolute inset-0 grid-bg pointer-events-none" aria-hidden />
-        <div className="absolute inset-x-0 top-0 h-96 bg-hero-gradient pointer-events-none" aria-hidden />
-        <div className="container-wide relative z-10 max-w-3xl">
-          <Badge variant="brand" className="mb-6">Our Story</Badge>
-          <h1 id="about-heading" className="font-display text-5xl sm:text-6xl font-bold text-white leading-tight mb-6">
-            We believe every organisation deserves enterprise-grade{" "}
-            <span className="text-gradient">cybersecurity</span>
-          </h1>
-          <p className="text-xl text-slate-400 leading-relaxed">
-            CyberGuard was built because the tools that help organisations stay secure were
-            too complex, too expensive, and too fragmented for most teams to actually use.
-            We set out to change that.
+      <section className="bg-ivory px-4 pb-20 pt-32 sm:px-6 sm:pb-24 lg:px-8" aria-labelledby="about-heading">
+        <div className="container-wide grid items-end gap-10 lg:grid-cols-[1fr_.7fr]">
+          <div className="max-w-3xl">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-teal">About CyberGuard</p>
+            <h1 id="about-heading" className="font-display text-[clamp(2.7rem,5.5vw,4.75rem)] font-bold leading-[1.04] tracking-[-0.04em] text-ink">
+              Clarity in security. Confidence in every assessment.
+            </h1>
+          </div>
+          <p className="max-w-xl text-base leading-7 text-secondary sm:text-[17px] lg:justify-self-end">
+            CyberGuard is an assessment and organisation-management workspace. Teams can structure templates, collaborate on sessions, save drafts, and follow progress through review and submission.
           </p>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-20" aria-label="Company statistics">
-        <div className="container-wide grid grid-cols-2 sm:grid-cols-4 gap-5 max-w-3xl">
-          {stats.map(({ value, label }) => (
-            <div key={label} className="rounded-2xl border border-surface-700/60 bg-surface-900/60 p-6 text-center">
-              <p className="font-display text-3xl font-bold text-brand-400 mb-1">{value}</p>
-              <p className="text-xs text-slate-500 uppercase tracking-wide">{label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Mission & Vision */}
-      <section className="section-padding border-t border-surface-800/60" aria-label="Mission and vision">
-        <div className="container-wide grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-400 mb-3">Our Mission</p>
-            <h2 className="font-display text-3xl font-bold text-white mb-4">
-              Make security compliance achievable for every organisation
-            </h2>
-            <p className="text-slate-400 leading-relaxed mb-4">
-              Too many businesses are one data breach or failed audit away from serious
-              consequences — not because they don&rsquo;t care about security, but because the
-              tools available to them were built for Fortune 500 companies with dedicated
-              security teams and six-figure budgets.
-            </p>
-            <p className="text-slate-400 leading-relaxed">
-              CyberGuard is built for the IT manager wearing three hats, the startup CTO
-              navigating their first SOC 2, and the compliance officer trying to get their
-              organisation audit-ready without a team of consultants.
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-accent-400 mb-3">Our Vision</p>
-            <h2 className="font-display text-3xl font-bold text-white mb-4">
-              A world where cybersecurity is a strength, not a liability
-            </h2>
-            <p className="text-slate-400 leading-relaxed mb-4">
-              We envision a future where every organisation — regardless of size, industry,
-              or technical maturity — has the tools to build a meaningful, measurable, and
-              continuously improving security programme.
-            </p>
-            <p className="text-slate-400 leading-relaxed">
-              Where security posture is visible to leadership, compliance is a live
-              process rather than an annual panic, and every team member understands their
-              role in protecting the organisation.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="section-padding border-t border-surface-800/60" aria-labelledby="values-heading">
+      <section className="bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28" aria-labelledby="principles-heading">
         <div className="container-wide">
-          <div className="max-w-xl mb-12">
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-400 mb-3">What drives us</p>
-            <h2 id="values-heading" className="font-display text-4xl font-bold text-white mb-4">Our core values</h2>
+          <div className="mb-12 max-w-2xl">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-teal">Product principles</p>
+            <h2 id="principles-heading" className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[40px]">
+              Built around clear assessment work
+            </h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {values.map(({ Icon, title, description }) => (
-              <div key={title} className="rounded-2xl border border-surface-700/60 bg-surface-900/60 p-6 hover:border-brand-500/30 transition-all duration-300 card-hover">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 mb-5">
-                  <Icon className="h-5 w-5 text-brand-400" aria-hidden />
+          <div className="grid gap-4 md:grid-cols-3">
+            {principles.map(({ Icon, title, description }, index) => (
+              <article key={title} className="rounded-xl border border-line bg-[#FDFDFC] p-6 sm:p-8">
+                <div className="flex items-center justify-between">
+                  <Icon className="h-5 w-5 text-teal" aria-hidden />
+                  <span className="font-display text-xs font-bold tracking-[0.14em] text-green">0{index + 1}</span>
                 </div>
-                <h3 className="font-display text-base font-semibold text-white mb-2">{title}</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">{description}</p>
-              </div>
+                <h3 className="mt-7 font-display text-[19px] font-bold leading-7 text-ink">{title}</h3>
+                <p className="mt-3 text-[15px] leading-6 text-secondary">{description}</p>
+              </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-ivory px-4 py-20 sm:px-6 sm:py-24 lg:px-8" aria-label="Current product focus">
+        <div className="container-wide grid gap-8 lg:grid-cols-[.65fr_1.35fr] lg:gap-16">
+          <div>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-teal">Current focus</p>
+            <h2 className="font-display text-[30px] font-bold leading-tight tracking-[-0.03em] text-ink sm:text-[36px]">
+              A dependable foundation for assessment workflows
+            </h2>
+          </div>
+          <div className="max-w-3xl space-y-5 text-[15px] leading-7 text-secondary sm:text-base">
+            <p>
+              The current product supports organisation setup, member and role management, assessment templates, session assignments, draft saving, and assessment progress review.
+            </p>
+            <p>
+              Risk management, calculated compliance analytics, evidence uploads, and report generation are not presented as available product capabilities.
+            </p>
           </div>
         </div>
       </section>

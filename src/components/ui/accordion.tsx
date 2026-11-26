@@ -15,13 +15,13 @@ const AccordionItem = ({ question, answer, isOpen, onToggle, index }: AccordionI
   const contentRef = React.useRef<HTMLDivElement>(null);
 
   return (
-    <div className="border-b border-surface-700/60 last:border-0">
+    <div className="border-b border-[#DDE3DF] last:border-0">
       <button
         id={`accordion-btn-${index}`}
         aria-expanded={isOpen}
         aria-controls={`accordion-panel-${index}`}
         onClick={onToggle}
-        className="flex w-full items-center justify-between py-5 text-left text-white font-medium transition-colors hover:text-brand-400 focus-visible:outline-none focus-visible:text-brand-400"
+        className="flex w-full items-center justify-between py-5 text-left font-semibold text-[#172D3D] transition-colors hover:text-[#285B63] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#285B63]"
       >
         <span className="pr-6 text-base">{question}</span>
         <span
@@ -47,7 +47,7 @@ const AccordionItem = ({ question, answer, isOpen, onToggle, index }: AccordionI
           opacity: isOpen ? 1 : 0,
         }}
       >
-        <p className="pb-5 text-sm leading-relaxed text-slate-400">{answer}</p>
+        <p className="pb-5 text-[15px] leading-6 text-[#64727A]">{answer}</p>
       </div>
     </div>
   );

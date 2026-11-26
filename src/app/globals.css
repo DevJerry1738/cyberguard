@@ -9,7 +9,7 @@
   }
 
   * {
-    @apply border-surface-700;
+    @apply border-[#E2E5E1];
   }
 
   html {
@@ -26,18 +26,29 @@
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-surface-900;
+    @apply bg-[#F5F4EF];
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-surface-700 rounded-full;
+    @apply bg-[#BCD1CB] rounded-full;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-surface-600;
+    @apply bg-[#91B3AB];
   }
 
   /* Focus ring */
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-surface-950;
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
