@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Mail, Clock, Shield, Building, Trash2, ShieldAlert, Copy } from 'lucide-react';
+import { Building2, Clock, Copy, Mail, Shield, ShieldAlert, Trash2 } from 'lucide-react';
 import type { InvitationWithMeta } from '@/types/invitations';
 import { StatusBadge } from '@/components/dashboard/StatusBadge';
 import { revokeInvitationAction, deleteInvitationAction } from '../actions/invitations';
@@ -27,7 +27,7 @@ export function InvitationTable({ invitations, userRole }: InvitationTableProps)
           alert(res.error || 'Failed to revoke invitation');
         }
       });
-    };
+    }
   };
 
   const handleDelete = (id: string) => {
@@ -51,119 +51,190 @@ export function InvitationTable({ invitations, userRole }: InvitationTableProps)
     setTimeout(() => setCopiedToken(null), 2000);
   };
 
+  const renderActions = (inv: InvitationWithMeta) => {
+    const isPendingStatus = inv.status === 'pending';
+
+    return (
+      <div className="inline-flex items-center gap-1">
+        {isPendingStatus && (
+          <button
+            type="button"
+            onClick={() => copyLink(inv.token)}
+            disabled={isPending}
+            aria-label={copiedToken === inv.token ? `Invitation link copied for ${inv.email}` : `Copy invitation link for ${inv.email}`}
+            title="Copy invitation link"
+            className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+              copiedToken === inv.token
+                ? 'border-green-light/20 bg-green-light/10 text-[#C2DED5]'
+                : 'border-surface-600 text-slate-200 hover:bg-surface-700/70 hover:text-white'
+            }`}
+          >
+            <Copy className="h-4 w-4" aria-hidden />
+            {copiedToken === inv.token ? 'Copied' : 'Copy link'}
+          </button>
+        )}
+        {isPendingStatus && (
+          <button
+            type="button"
+            onClick={() => handleRevoke(inv.id)}
+            disabled={isPending}
+            aria-label={`Revoke invitation for ${inv.email}`}
+            title="Revoke invitation"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-300 transition-colors hover:bg-surface-700/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-light disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <ShieldAlert className="h-4 w-4" aria-hidden />
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => handleDelete(inv.id)}
+          disabled={isPending}
+          aria-label={`Delete invitation record for ${inv.email}`}
+          title="Delete invitation record"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-300 transition-colors hover:bg-rose-500/10 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <Trash2 className="h-4 w-4" aria-hidden />
+        </button>
+      </div>
+    );
+  };
+
   return (
-    <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950/40">
-      <table className="min-w-full divide-y divide-zinc-850 text-left text-sm">
-        <thead className="bg-zinc-900/50 text-zinc-400 font-medium">
-          <tr>
-            <th className="px-6 py-4">Email</th>
-            <th className="px-6 py-4">Role</th>
-            <th className="px-6 py-4">Department</th>
-            <th className="px-6 py-4">Status</th>
-            <th className="px-6 py-4">Expires</th>
-            <th className="px-6 py-4">Invited By</th>
-            <th className="px-6 py-4">Created</th>
-            <th className="px-6 py-4 text-right">Actions</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-zinc-850/60 text-zinc-300">
-          {invitations.map((inv) => {
-            const roleName = inv.role?.name ?? 'Employee';
-            const deptName = inv.department?.name ?? 'None';
-            const inviterName = inv.inviter
-              ? [inv.inviter.first_name, inv.inviter.last_name].filter(Boolean).join(' ') || inv.inviter.email
-              : 'Unknown';
+    <>
+      <div className="hidden overflow-x-auto rounded-2xl border border-surface-700/70 bg-surface-900/80 2xl:block">
+        <table className="w-full min-w-[1180px] divide-y divide-surface-700/60 text-left text-sm">
+          <thead className="bg-surface-800/80 text-xs font-semibold uppercase tracking-wide text-slate-300">
+            <tr>
+              <th scope="col" className="px-4 py-4">Email</th>
+              <th scope="col" className="px-4 py-4">Role</th>
+              <th scope="col" className="px-4 py-4">Department</th>
+              <th scope="col" className="px-4 py-4">Status</th>
+              <th scope="col" className="px-4 py-4">Expires</th>
+              <th scope="col" className="px-4 py-4">Invited by</th>
+              <th scope="col" className="px-4 py-4">Created</th>
+              <th scope="col" className="px-4 py-4 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-surface-700/50 text-slate-200">
+            {invitations.map((inv) => {
+              const roleName = inv.role?.name ?? 'Employee';
+              const deptName = inv.department?.name ?? 'None';
+              const inviterName = inv.inviter
+                ? [inv.inviter.first_name, inv.inviter.last_name].filter(Boolean).join(' ') || inv.inviter.email
+                : 'Unknown';
+              const createdDate = new Date(inv.created_at).toLocaleDateString(undefined, {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+              });
+              const expiresDate = new Date(inv.expires_at).toLocaleDateString(undefined, {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+              });
 
-            const createdDate = new Date(inv.created_at).toLocaleDateString(undefined, {
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric',
-            });
+              return (
+                <tr key={inv.id} className="transition-colors hover:bg-surface-800/45">
+                  <td className="max-w-[18rem] px-4 py-4 font-semibold text-white">
+                    <span className="flex items-start gap-2 break-all">
+                      <Mail className="mt-0.5 h-4 w-4 flex-shrink-0 text-slate-400" aria-hidden />
+                      {inv.email}
+                    </span>
+                  </td>
+                  <td className="px-4 py-4 text-slate-300">
+                    <span className="flex items-center gap-2">
+                      <Shield className="h-4 w-4 flex-shrink-0 text-green-light" aria-hidden />
+                      {roleName}
+                    </span>
+                  </td>
+                  <td className="px-4 py-4 text-slate-300">
+                    <span className="flex items-center gap-2">
+                      <Building2 className="h-4 w-4 flex-shrink-0 text-slate-400" aria-hidden />
+                      {deptName}
+                    </span>
+                  </td>
+                  <td className="px-4 py-4"><StatusBadge status={inv.status} /></td>
+                  <td className="whitespace-nowrap px-4 py-4 text-slate-300">
+                    <span className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 flex-shrink-0 text-slate-400" aria-hidden />
+                      {expiresDate}
+                    </span>
+                  </td>
+                  <td className="max-w-[14rem] whitespace-normal break-words px-4 py-4 text-slate-300">{inviterName}</td>
+                  <td className="whitespace-nowrap px-4 py-4 text-slate-300">{createdDate}</td>
+                  <td className="px-3 py-2 text-right">{renderActions(inv)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
 
-            const expiresDate = new Date(inv.expires_at).toLocaleDateString(undefined, {
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric',
-            });
+      <ul className="space-y-3 2xl:hidden" aria-label="Invitations">
+        {invitations.map((inv) => {
+          const roleName = inv.role?.name ?? 'Employee';
+          const deptName = inv.department?.name ?? 'None';
+          const inviterName = inv.inviter
+            ? [inv.inviter.first_name, inv.inviter.last_name].filter(Boolean).join(' ') || inv.inviter.email
+            : 'Unknown';
+          const createdDate = new Date(inv.created_at).toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+          });
+          const expiresDate = new Date(inv.expires_at).toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+          });
 
-            const isPendingStatus = inv.status === 'pending';
-
-            return (
-              <tr key={inv.id} className="hover:bg-zinc-900/20 transition-all">
-                <td className="px-6 py-4 font-semibold text-white whitespace-nowrap">
-                  <div className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-zinc-500" />
-                    {inv.email}
-                  </div>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-zinc-400">
-                  <span className="flex items-center gap-1.5">
-                    <Shield className="h-3.5 w-3.5 text-emerald-500/80" />
+          return (
+            <li key={inv.id} className="rounded-2xl border border-surface-700/70 bg-surface-900/80 p-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex min-w-0 items-start gap-3">
+                  <Mail className="mt-1 h-4 w-4 flex-shrink-0 text-slate-400" aria-hidden />
+                  <p className="break-all font-semibold leading-5 text-white">{inv.email}</p>
+                </div>
+                <StatusBadge status={inv.status} />
+              </div>
+              <dl className="mt-4 grid grid-cols-1 gap-3 border-t border-surface-700/60 pt-3 sm:grid-cols-2">
+                <div>
+                  <dt className="text-xs font-medium text-slate-400">Role</dt>
+                  <dd className="mt-1 flex items-center gap-2 text-sm text-slate-200">
+                    <Shield className="h-4 w-4 text-green-light" aria-hidden />
                     {roleName}
-                  </span>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-zinc-400">
-                  <span className="flex items-center gap-1.5">
-                    <Building className="h-3.5 w-3.5 text-zinc-500" />
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium text-slate-400">Department</dt>
+                  <dd className="mt-1 flex items-center gap-2 text-sm text-slate-200">
+                    <Building2 className="h-4 w-4 text-slate-400" aria-hidden />
                     {deptName}
-                  </span>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <StatusBadge status={inv.status} />
-                </td>
-                <td className="px-6 py-4 text-zinc-400 whitespace-nowrap">
-                  <span className="flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5 text-zinc-500" />
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium text-slate-400">Expires</dt>
+                  <dd className="mt-1 flex items-center gap-2 text-sm text-slate-200">
+                    <Clock className="h-4 w-4 text-slate-400" aria-hidden />
                     {expiresDate}
-                  </span>
-                </td>
-                <td className="px-6 py-4 text-zinc-400 whitespace-nowrap">
-                  {inviterName}
-                </td>
-                <td className="px-6 py-4 text-zinc-400 whitespace-nowrap">
-                  {createdDate}
-                </td>
-                <td className="px-6 py-4 text-right whitespace-nowrap">
-                  <div className="inline-flex items-center gap-2">
-                    {isPendingStatus && (
-                      <button
-                        onClick={() => copyLink(inv.token)}
-                        className={`rounded-lg p-1.5 text-xs font-semibold flex items-center gap-1 transition-all ${
-                          copiedToken === inv.token
-                            ? 'bg-emerald-950 text-emerald-400'
-                            : 'text-zinc-400 hover:bg-zinc-900 hover:text-white'
-                        }`}
-                        title="Copy Invitation Link"
-                      >
-                        <Copy className="h-4 w-4" />
-                        {copiedToken === inv.token ? 'Copied' : 'Link'}
-                      </button>
-                    )}
-                    {isPendingStatus && (
-                      <button
-                        onClick={() => handleRevoke(inv.id)}
-                        disabled={isPending}
-                        className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-900 hover:text-white transition-all disabled:opacity-50"
-                        title="Revoke Invitation"
-                      >
-                        <ShieldAlert className="h-4 w-4" />
-                      </button>
-                    )}
-                    <button
-                      onClick={() => handleDelete(inv.id)}
-                      disabled={isPending}
-                      className="rounded-lg p-1.5 text-zinc-400 hover:bg-red-950 hover:text-red-400 transition-all disabled:opacity-50"
-                      title="Delete Record"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium text-slate-400">Invited by</dt>
+                  <dd className="mt-1 break-words text-sm text-slate-200">{inviterName}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium text-slate-400">Created</dt>
+                  <dd className="mt-1 text-sm text-slate-200">{createdDate}</dd>
+                </div>
+              </dl>
+              <div className="mt-3 flex justify-end border-t border-surface-700/60 pt-2">
+                {renderActions(inv)}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }

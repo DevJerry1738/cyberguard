@@ -42,28 +42,29 @@ export default async function AssessmentsPage() {
   const sessions = await listAssessmentSessions();
 
   return (
-    <div className="flex-1 px-6 py-8 lg:px-10 max-w-7xl mx-auto w-full space-y-6">
+    <div className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-10">
       <PageHeader
         title="Assessments"
         description="Run compliance and security assessments across your organization."
       />
 
-      <div className="border-b border-surface-850 flex gap-6 text-sm font-medium pb-px">
+      <nav aria-label="Assessment sections" className="-mx-1 flex gap-2 overflow-x-auto border-b border-surface-700/70 px-1 pb-px text-sm font-medium sm:gap-6">
         <Link
           href="/assessments"
-          className="text-brand-400 border-b-2 border-brand-500 pb-3 transition-all font-semibold"
+          aria-current="page"
+          className="inline-flex min-h-11 flex-shrink-0 items-center border-b-2 border-brand-500 px-2 font-semibold text-brand-300 transition-colors sm:px-0"
         >
           Active Assessments
         </Link>
         {showTemplatesTab && (
           <Link
             href="/assessments/templates"
-            className="text-slate-400 hover:text-white pb-3 transition-colors"
+            className="inline-flex min-h-11 flex-shrink-0 items-center px-2 text-slate-300 transition-colors hover:text-white sm:px-0"
           >
             Templates Blueprints
           </Link>
         )}
-      </div>
+      </nav>
 
       <AssessmentsDashboard initialSessions={sessions} userRole={userRole} />
     </div>

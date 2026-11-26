@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ReportsPage() {
   return (
-    <div className="flex-1 px-6 py-8 lg:px-10 max-w-7xl mx-auto w-full">
+    <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-10">
       <PageHeader
         title="Reports"
         description="Generate, export, and schedule compliance reports."

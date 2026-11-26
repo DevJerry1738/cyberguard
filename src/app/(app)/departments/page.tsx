@@ -51,7 +51,7 @@ export default async function DepartmentsPage() {
   const allDepartments = archivedDepartments;
 
   return (
-    <div className="flex-1 px-6 py-8 lg:px-10 max-w-7xl mx-auto w-full">
+    <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-10">
       <PageHeader
         title="Departments"
         description="Organize your workforce into departments for compliance tracking."
@@ -68,7 +68,7 @@ export default async function DepartmentsPage() {
           <CreateDepartmentModal variant="cta" members={members} />
         </EmptyState>
       ) : (
-        <div className="mt-8 space-y-6">
+        <div className="mt-6 space-y-6">
           <DepartmentTableList
             active={activeDepartments}
             all={allDepartments}

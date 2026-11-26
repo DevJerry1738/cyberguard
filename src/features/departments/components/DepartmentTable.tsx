@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Eye, Edit2, Archive, Trash2, Shield, Calendar, Building2 } from 'lucide-react';
+import { Archive, Building2, Calendar, Edit2, Trash2 } from 'lucide-react';
 import type { Department } from '@/types/departments';
 import { StatusBadge } from '@/components/dashboard/StatusBadge';
 import { EditDepartmentModal } from './EditDepartmentModal';
@@ -38,92 +38,146 @@ export function DepartmentTable({ departments, members, userRole }: DepartmentTa
     setIsDeleteOpen(true);
   };
 
+  const renderActions = (dept: Department) => (
+    <div className="inline-flex items-center gap-1">
+      <button
+        type="button"
+        onClick={() => handleEdit(dept)}
+        aria-label={`Edit ${dept.name}`}
+        title="Edit department"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-300 transition-colors hover:bg-surface-700/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-light"
+      >
+        <Edit2 className="h-4 w-4" aria-hidden />
+      </button>
+      <button
+        type="button"
+        onClick={() => handleArchive(dept)}
+        aria-label={`${dept.is_archived ? 'Restore' : 'Archive'} ${dept.name}`}
+        title={dept.is_archived ? 'Restore department' : 'Archive department'}
+        className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-300 transition-colors hover:bg-surface-700/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-light"
+      >
+        <Archive className="h-4 w-4" aria-hidden />
+      </button>
+      {isOwner && (
+        <button
+          type="button"
+          onClick={() => handleDelete(dept)}
+          aria-label={`Delete ${dept.name}`}
+          title="Delete department"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-300 transition-colors hover:bg-rose-500/10 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+        >
+          <Trash2 className="h-4 w-4" aria-hidden />
+        </button>
+      )}
+    </div>
+  );
+
+  const createdDate = (dept: Department) => new Date(dept.created_at).toLocaleDateString(undefined, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+
   return (
-    <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950/40">
-      <table className="min-w-full divide-y divide-zinc-850 text-left text-sm">
-        <thead className="bg-zinc-900/50 text-zinc-400 font-medium">
-          <tr>
-            <th className="px-6 py-4">Department Name</th>
-            <th className="px-6 py-4">Description</th>
-            <th className="px-6 py-4">Manager</th>
-            <th className="px-6 py-4">Status</th>
-            <th className="px-6 py-4">Created Date</th>
-            {canManage && <th className="px-6 py-4 text-right">Actions</th>}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-zinc-850/60 text-zinc-300">
-          {departments.map((dept) => {
-            const managerName = dept.manager
-              ? [dept.manager.first_name, dept.manager.last_name].filter(Boolean).join(' ') || dept.manager.email
-              : 'Unassigned';
+    <>
+      <div className="hidden overflow-x-auto rounded-2xl border border-surface-700/70 bg-surface-900/80 xl:block">
+        <table className="w-full min-w-[920px] divide-y divide-surface-700/60 text-left text-sm">
+          <thead className="bg-surface-800/80 text-xs font-semibold uppercase tracking-wide text-slate-300">
+            <tr>
+              <th scope="col" className="w-[23%] px-4 py-4">Department name</th>
+              <th scope="col" className="w-[28%] px-4 py-4">Description</th>
+              <th scope="col" className="w-[21%] px-4 py-4">Manager</th>
+              <th scope="col" className="w-[10%] px-4 py-4">Status</th>
+              <th scope="col" className="w-[18%] px-4 py-4">Created date</th>
+              {canManage && <th scope="col" className="w-[150px] px-4 py-4 text-right">Actions</th>}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-surface-700/50 text-slate-200">
+            {departments.map(dept => {
+              const managerName = dept.manager
+                ? [dept.manager.first_name, dept.manager.last_name].filter(Boolean).join(' ') || dept.manager.email
+                : 'Unassigned';
 
-            const createdDate = new Date(dept.created_at).toLocaleDateString(undefined, {
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric',
-            });
-
-            return (
-              <tr key={dept.id} className="hover:bg-zinc-900/20 transition-all">
-                <td className="px-6 py-4 font-semibold text-white whitespace-nowrap">
-                  <div className="flex items-center gap-2">
-                    <Building2 className="h-4 w-4 text-emerald-400/80" />
-                    {dept.name}
-                  </div>
-                </td>
-                <td className="px-6 py-4 max-w-xs truncate text-zinc-400">
-                  {dept.description || <span className="text-zinc-600 italic">No description</span>}
-                </td>
-                <td className="px-6 py-4 text-zinc-300">
-                  {dept.manager ? (
-                    <div>
-                      <div className="font-medium text-white">{managerName}</div>
-                      <div className="text-xs text-zinc-500">{dept.manager.email}</div>
-                    </div>
-                  ) : (
-                    <span className="text-zinc-500 italic">No manager</span>
-                  )}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <StatusBadge status={dept.is_archived ? 'archived' : 'active'} />
-                </td>
-                <td className="px-6 py-4 text-zinc-400 whitespace-nowrap">
-                  {createdDate}
-                </td>
-                {canManage && (
-                  <td className="px-6 py-4 text-right whitespace-nowrap">
-                    <div className="inline-flex items-center gap-2">
-                      <button
-                        onClick={() => handleEdit(dept)}
-                        title="Edit Department"
-                        className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-900 hover:text-white transition-all"
-                      >
-                        <Edit2 className="h-4 w-4" />
-                      </button>
-                      <button
-                        onClick={() => handleArchive(dept)}
-                        title={dept.is_archived ? 'Restore Department' : 'Archive Department'}
-                        className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-900 hover:text-white transition-all"
-                      >
-                        <Archive className="h-4 w-4" />
-                      </button>
-                      {isOwner && (
-                        <button
-                          onClick={() => handleDelete(dept)}
-                          title="Delete Department"
-                          className="rounded-lg p-1.5 text-zinc-400 hover:bg-red-950 hover:text-red-400 transition-all"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      )}
+              return (
+                <tr key={dept.id} className="transition-colors hover:bg-surface-800/55">
+                  <td className="px-4 py-4 align-top font-semibold leading-5 text-white">
+                    <div className="flex items-start gap-2">
+                      <Building2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-light" aria-hidden />
+                      <span className="break-words">{dept.name}</span>
                     </div>
                   </td>
-                )}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                  <td className="max-w-[30rem] whitespace-normal break-words px-4 py-4 align-top leading-5 text-slate-300">
+                    {dept.description || <span className="italic text-slate-400">No description provided</span>}
+                  </td>
+                  <td className="px-4 py-4 align-top">
+                    {dept.manager ? (
+                      <div className="min-w-0">
+                        <div className="break-words font-medium text-slate-100">{managerName}</div>
+                        <div className="mt-0.5 break-all text-xs text-slate-400">{dept.manager.email}</div>
+                      </div>
+                    ) : (
+                      <span className="italic text-slate-400">No manager</span>
+                    )}
+                  </td>
+                  <td className="px-4 py-4 align-top">
+                    <StatusBadge status={dept.is_archived ? 'archived' : 'active'} />
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-4 align-top text-slate-300">{createdDate(dept)}</td>
+                  {canManage && <td className="px-3 py-2 text-right align-middle">{renderActions(dept)}</td>}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <ul className="space-y-3 xl:hidden" aria-label="Departments">
+        {departments.map(dept => {
+          const managerName = dept.manager
+            ? [dept.manager.first_name, dept.manager.last_name].filter(Boolean).join(' ') || dept.manager.email
+            : null;
+
+          return (
+            <li key={dept.id} className="rounded-2xl border border-surface-700/70 bg-surface-900/80 p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 items-start gap-3">
+                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl border border-green-light/20 bg-green-light/10 text-green-light">
+                    <Building2 className="h-4 w-4" aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="break-words font-semibold leading-5 text-white">{dept.name}</h3>
+                    <p className="mt-2 whitespace-normal break-words text-sm leading-5 text-slate-300">
+                      {dept.description || <span className="italic text-slate-400">No description provided</span>}
+                    </p>
+                  </div>
+                </div>
+                <StatusBadge status={dept.is_archived ? 'archived' : 'active'} />
+              </div>
+
+              <dl className="mt-4 grid grid-cols-1 gap-3 border-t border-surface-700/60 pt-3 sm:grid-cols-2">
+                <div>
+                  <dt className="text-xs font-medium text-slate-400">Manager</dt>
+                  <dd className="mt-1 break-words text-sm text-slate-200">{managerName ?? 'Unassigned'}</dd>
+                  {dept.manager?.email && <dd className="mt-0.5 break-all text-xs text-slate-400">{dept.manager.email}</dd>}
+                </div>
+                <div>
+                  <dt className="text-xs font-medium text-slate-400">Created</dt>
+                  <dd className="mt-1 flex items-center gap-2 text-sm text-slate-200">
+                    <Calendar className="h-4 w-4 text-slate-400" aria-hidden />
+                    {createdDate(dept)}
+                  </dd>
+                </div>
+              </dl>
+
+              {canManage && (
+                <div className="mt-3 flex justify-end border-t border-surface-700/60 pt-2">
+                  {renderActions(dept)}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
 
       {selectedDept && isEditOpen && (
         <EditDepartmentModal
@@ -161,6 +215,6 @@ export function DepartmentTable({ departments, members, userRole }: DepartmentTa
           departmentName={selectedDept.name}
         />
       )}
-    </div>
+    </>
   );
 }

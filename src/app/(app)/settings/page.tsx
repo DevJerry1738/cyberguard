@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/dashboard/PageHeader';
-import { Shield, Bell, Palette, Key, Globe, Users, ChevronRight } from 'lucide-react';
+import { Shield, Bell, Palette, Globe, Users } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Settings',
@@ -69,7 +69,7 @@ const SETTING_GROUPS = [
 
 export default function SettingsPage() {
   return (
-    <div className="flex-1 px-6 py-8 lg:px-10 max-w-4xl mx-auto w-full">
+    <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-10">
       <PageHeader
         title="Settings"
         description="Configure your workspace, security, and preferences."
@@ -77,9 +77,9 @@ export default function SettingsPage() {
 
       <div className="space-y-6">
         {SETTING_GROUPS.map(({ group, icon: Icon, color, bg, border, items }) => (
-          <div key={group} className="rounded-2xl border border-surface-800/60 bg-surface-900/80 overflow-hidden">
+          <div key={group} className="overflow-hidden rounded-2xl border border-surface-700/60 bg-surface-900/80">
             {/* Group header */}
-            <div className="flex items-center gap-3 px-6 py-4 border-b border-surface-800/60">
+            <div className="flex items-center gap-3 border-b border-surface-700/60 px-5 py-4 sm:px-6">
               <div className={`flex h-8 w-8 items-center justify-center rounded-xl ${bg} border ${border}`}>
                 <Icon className={`h-4 w-4 ${color}`} />
               </div>
@@ -87,21 +87,20 @@ export default function SettingsPage() {
             </div>
 
             {/* Settings rows */}
-            <ul className="divide-y divide-surface-800/40">
+            <ul className="divide-y divide-surface-700/50">
               {items.map(({ label, description, available }) => (
                 <li key={label}>
-                  <div className="flex items-center justify-between px-6 py-4 hover:bg-surface-800/20 transition-colors group cursor-not-allowed opacity-60">
+                  <div className="flex items-center justify-between gap-4 px-5 py-4 transition-colors group sm:px-6">
                     <div>
-                      <p className="text-sm font-medium text-white">{label}</p>
-                      <p className="text-xs text-slate-500 mt-0.5">{description}</p>
+                      <p className="text-sm font-medium text-slate-200">{label}</p>
+                      <p className="mt-1 text-sm leading-5 text-slate-400">{description}</p>
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-shrink-0 items-center gap-3">
                       {!available && (
-                        <span className="text-xs text-slate-500 bg-surface-800/60 border border-surface-700/60 px-2.5 py-1 rounded-full">
+                        <span className="rounded-full border border-surface-600 bg-surface-800/80 px-2.5 py-1 text-xs font-medium text-slate-300">
                           Coming soon
                         </span>
                       )}
-                      <ChevronRight className="h-4 w-4 text-slate-600 flex-shrink-0" />
                     </div>
                   </div>
                 </li>

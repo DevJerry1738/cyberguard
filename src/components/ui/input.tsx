@@ -1,4 +1,5 @@
 "use client";
+
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +26,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           className={cn(
             light
               ? "w-full rounded-lg border border-control-line bg-white px-4 py-3 text-[15px] text-ink placeholder:text-secondary transition-colors hover:border-green-light focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
-              : "w-full rounded-xl border border-surface-700 bg-surface-800/50 px-4 py-2.5 text-sm text-white placeholder-slate-500 transition-all focus:border-brand-500/60 focus:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 hover:border-surface-600",
+              : "w-full rounded-xl border border-surface-700 bg-surface-800/50 px-4 py-2.5 text-sm text-white placeholder:text-slate-400 transition-all focus:border-brand-500/60 focus:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 hover:border-surface-600",
             error && (light ? "border-[#9B4339] focus:ring-[#9B4339]/20" : "border-rose-500/60 focus:ring-rose-500/20"),
             className
           )}
@@ -70,7 +71,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           className={cn(
             light
               ? "w-full resize-y rounded-lg border border-control-line bg-white px-4 py-3 text-[15px] text-ink placeholder:text-secondary transition-colors hover:border-green-light focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
-              : "w-full resize-none rounded-xl border border-surface-700 bg-surface-800/50 px-4 py-2.5 text-sm text-white placeholder-slate-500 transition-all focus:border-brand-500/60 focus:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 hover:border-surface-600",
+              : "w-full resize-none rounded-xl border border-surface-700 bg-surface-800/50 px-4 py-2.5 text-sm text-white placeholder:text-slate-400 transition-all focus:border-brand-500/60 focus:bg-surface-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 hover:border-surface-600",
             error && (light ? "border-[#9B4339] focus:ring-[#9B4339]/20" : "border-rose-500/60 focus:ring-rose-500/20"),
             className
           )}

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useTransition } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { LayoutGrid, List, Plus, Search, Shield } from 'lucide-react';
@@ -72,25 +72,27 @@ export function TemplatesDashboard({ initialTemplates, userRole }: TemplatesDash
   return (
     <div className="space-y-6">
       {/* Search & Filters */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between bg-surface-900/20 border border-surface-800 p-4 rounded-2xl">
+      <div className="flex flex-col gap-4 rounded-2xl border border-surface-700/60 bg-surface-900/60 p-4 xl:flex-row xl:items-center xl:justify-between">
         {/* Search */}
-        <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+        <div className="relative w-full max-w-xl xl:flex-1">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden />
           <input
             type="text"
             placeholder="Search templates by name..."
+            aria-label="Search templates by name"
             value={searchQuery}
             onChange={handleSearchChange}
-            className="w-full rounded-xl border border-surface-700 bg-surface-800/30 pl-10 pr-4 py-2 text-sm text-white placeholder-slate-500 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 transition-all"
+            className="min-h-11 w-full rounded-xl border border-surface-600 bg-surface-900/90 py-2 pl-10 pr-4 text-sm text-white placeholder:text-slate-400 transition-colors hover:border-surface-500 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400/30"
           />
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex w-full flex-wrap items-center gap-2 xl:w-auto xl:gap-3">
           <select
+            aria-label="Filter by framework"
             value={selectedFramework}
             onChange={handleFrameworkChange}
-            className="rounded-xl border border-surface-700 bg-surface-800/30 px-3 py-2 text-xs text-slate-300 focus:border-brand-500 focus:outline-none transition-all"
+            className="min-h-11 min-w-0 flex-1 rounded-xl border border-surface-600 bg-surface-900/90 px-3 py-2 text-sm text-slate-200 transition-colors hover:border-surface-500 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400/30 sm:flex-none"
           >
             <option value="All">All Frameworks</option>
             {FrameworksList.map(fw => (
@@ -101,9 +103,10 @@ export function TemplatesDashboard({ initialTemplates, userRole }: TemplatesDash
           </select>
 
           <select
+            aria-label="Filter by template status"
             value={selectedStatus}
             onChange={handleStatusChange}
-            className="rounded-xl border border-surface-700 bg-surface-800/30 px-3 py-2 text-xs text-slate-300 focus:border-brand-500 focus:outline-none transition-all"
+            className="min-h-11 min-w-0 flex-1 rounded-xl border border-surface-600 bg-surface-900/90 px-3 py-2 text-sm text-slate-200 transition-colors hover:border-surface-500 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400/30 sm:flex-none"
           >
             <option value="All">All Statuses</option>
             <option value="Draft">Draft</option>
@@ -112,29 +115,33 @@ export function TemplatesDashboard({ initialTemplates, userRole }: TemplatesDash
           </select>
 
           {/* Toggle View */}
-          <div className="flex items-center bg-surface-800/40 p-1 rounded-xl border border-surface-700/60">
+          <div role="group" aria-label="Template display mode" className="flex min-h-11 items-center rounded-xl border border-surface-700/60 bg-surface-800/60 p-1">
             <button
+              type="button"
               onClick={() => setViewMode('grid')}
-              className={`p-1.5 rounded-lg transition-all ${viewMode === 'grid' ? 'bg-brand-500 text-white shadow-glow-sm' : 'text-slate-400 hover:text-white'}`}
-              title="Grid View"
+              aria-label="Grid view"
+              aria-pressed={viewMode === 'grid'}
+              className={`flex h-9 w-10 items-center justify-center rounded-lg transition-colors ${viewMode === 'grid' ? 'bg-brand-500 text-white shadow-glow-sm' : 'text-slate-300 hover:bg-surface-700 hover:text-white'}`}
             >
-              <LayoutGrid className="h-4 w-4" />
+              <LayoutGrid className="h-4 w-4" aria-hidden />
             </button>
             <button
+              type="button"
               onClick={() => setViewMode('list')}
-              className={`p-1.5 rounded-lg transition-all ${viewMode === 'list' ? 'bg-brand-500 text-white shadow-glow-sm' : 'text-slate-400 hover:text-white'}`}
-              title="List View"
+              aria-label="List view"
+              aria-pressed={viewMode === 'list'}
+              className={`flex h-9 w-10 items-center justify-center rounded-lg transition-colors ${viewMode === 'list' ? 'bg-brand-500 text-white shadow-glow-sm' : 'text-slate-300 hover:bg-surface-700 hover:text-white'}`}
             >
-              <List className="h-4 w-4" />
+              <List className="h-4 w-4" aria-hidden />
             </button>
           </div>
 
           {canCreate && (
             <Link
               href="/assessments/templates/new"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 px-4 py-2 text-xs font-semibold text-white shadow-glow-sm hover:shadow-glow-md transition-all"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-glow-sm transition-all hover:bg-brand-500 hover:shadow-glow-md sm:flex-none"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-4 w-4" aria-hidden />
               New Template
             </Link>
           )}
@@ -143,9 +150,9 @@ export function TemplatesDashboard({ initialTemplates, userRole }: TemplatesDash
 
       {/* Templates List */}
       {initialTemplates.length === 0 ? (
-        <div className="text-center py-16 border border-dashed border-surface-800 rounded-2xl bg-surface-950/20">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-900 border border-surface-800 text-slate-500 mb-4">
-            <Shield className="h-6 w-6" />
+        <div className="rounded-2xl border border-dashed border-surface-600 bg-surface-900/40 py-16 text-center">
+          <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-surface-700 bg-surface-900 text-slate-400">
+            <Shield className="h-6 w-6" aria-hidden />
           </div>
           <h3 className="text-lg font-bold text-white mb-2">No templates found</h3>
           <p className="text-sm text-slate-400 max-w-sm mx-auto">
@@ -153,7 +160,7 @@ export function TemplatesDashboard({ initialTemplates, userRole }: TemplatesDash
           </p>
         </div>
       ) : viewMode === 'grid' ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3 xl:gap-6">
           {initialTemplates.map(template => (
             <TemplateCard key={template.id} template={template} />
           ))}

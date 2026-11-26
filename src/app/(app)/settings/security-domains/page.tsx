@@ -62,7 +62,7 @@ export default async function SecurityDomainsPage() {
   const domains = await getSecurityDomains(true);
 
   return (
-    <div className="flex-1 px-6 py-8 lg:px-10 max-w-7xl mx-auto w-full">
+    <div className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-10">
       <PageHeader
         title="Security Domains"
         description="Organize assessment questions into reusable cybersecurity domains shared across assessment templates."
@@ -79,7 +79,7 @@ export default async function SecurityDomainsPage() {
           {canCreate && <CreateDomainModal variant="cta" />}
         </EmptyState>
       ) : (
-        <div className="mt-8">
+        <div className="mt-6">
           <SecurityDomainsList domains={domains} userRole={userRole} />
         </div>
       )}

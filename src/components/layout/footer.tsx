@@ -19,16 +19,29 @@ const footerLinks = {
   ],
 };
 
+const footerlessRoutes = [
+  "/dashboard",
+  "/departments",
+  "/members",
+  "/invitations",
+  "/organization",
+  "/settings",
+  "/assessments",
+  "/reports",
+  "/profile",
+  "/onboarding",
+  "/login",
+  "/register",
+  "/verify-email",
+  "/verify-success",
+];
+
 export function Footer() {
   const pathname = usePathname();
 
-  const hideFooter =
-    pathname.startsWith("/dashboard") ||
-    pathname.startsWith("/onboarding") ||
-    pathname.startsWith("/login") ||
-    pathname.startsWith("/register") ||
-    pathname.startsWith("/verify-email") ||
-    pathname.startsWith("/verify-success");
+  const hideFooter = footerlessRoutes.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  );
 
   if (hideFooter) {
     return null;

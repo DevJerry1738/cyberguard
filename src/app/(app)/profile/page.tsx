@@ -43,15 +43,15 @@ export default async function ProfilePage() {
     : '—';
 
   return (
-    <div className="flex-1 px-6 py-8 lg:px-10 max-w-4xl mx-auto w-full">
+    <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-10">
       <PageHeader
         title="My Profile"
         description="Manage your personal information and preferences."
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3 xl:gap-6">
         {/* Avatar card */}
-        <div className="rounded-2xl border border-surface-800/60 bg-surface-900/80 p-6 flex flex-col items-center text-center">
+        <div className="flex flex-col items-center rounded-2xl border border-surface-700/60 bg-surface-900/80 p-5 text-center sm:p-6">
           <div className="h-20 w-20 rounded-3xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center mb-4">
             <span className="text-3xl font-bold text-brand-400 font-display">{initials}</span>
           </div>
@@ -66,23 +66,23 @@ export default async function ProfilePage() {
           </div>
 
           <div className="mt-6 w-full space-y-2 text-left">
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <Mail className="h-3.5 w-3.5 flex-shrink-0" />
-              <span className="truncate">{profile?.email ?? user.email}</span>
+            <div className="flex items-center gap-2 text-sm text-slate-300">
+              <Mail className="h-4 w-4 flex-shrink-0 text-slate-400" aria-hidden />
+              <span className="break-all">{profile?.email ?? user.email}</span>
             </div>
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <Calendar className="h-3.5 w-3.5 flex-shrink-0" />
+            <div className="flex items-center gap-2 text-sm text-slate-300">
+              <Calendar className="h-4 w-4 flex-shrink-0 text-slate-400" aria-hidden />
               <span>Joined {joinDate}</span>
             </div>
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <Shield className="h-3.5 w-3.5 flex-shrink-0" />
+            <div className="flex items-center gap-2 text-sm text-slate-300">
+              <Shield className="h-4 w-4 flex-shrink-0 text-slate-400" aria-hidden />
               <span>Email verified</span>
             </div>
           </div>
         </div>
 
         {/* Edit form */}
-        <div className="lg:col-span-2 rounded-2xl border border-surface-800/60 bg-surface-900/80 p-6">
+        <div className="rounded-2xl border border-surface-700/60 bg-surface-900/80 p-5 xl:col-span-2 sm:p-6">
           <h3 className="text-sm font-semibold text-white mb-6">Personal Information</h3>
           <EditProfileForm
             userId={user.id}

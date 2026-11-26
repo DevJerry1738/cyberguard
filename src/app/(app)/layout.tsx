@@ -89,7 +89,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
         {/* Org name */}
         <div className="px-6 py-3 border-b border-surface-800/60">
-          <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">Organization</p>
+          <p className="text-xs text-slate-400 font-medium uppercase tracking-wide">Organization</p>
           <p className="text-sm text-white font-medium mt-0.5 truncate">{orgName}</p>
         </div>
 

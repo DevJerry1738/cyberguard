@@ -23,17 +23,17 @@ export default async function OrganizationPage() {
     : '—';
 
   return (
-    <div className="flex-1 px-6 py-8 lg:px-10 max-w-7xl mx-auto w-full">
+    <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 xl:px-10">
       <PageHeader
         title="Organization"
         description="Your organization profile and configuration."
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3 xl:gap-6">
         {/* Main info */}
-        <div className="lg:col-span-2 space-y-4">
+        <div className="space-y-4 xl:col-span-2">
           {/* Name / Slug card */}
-          <div className="rounded-2xl border border-surface-800/60 bg-surface-900/80 p-6">
+          <div className="rounded-2xl border border-surface-700/60 bg-surface-900/80 p-5 sm:p-6">
             <div className="flex items-center gap-3 mb-6">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/15 border border-brand-500/25">
                 <Building2 className="h-6 w-6 text-brand-400" />
@@ -54,27 +54,27 @@ export default async function OrganizationPage() {
           </div>
 
           {/* Stats row */}
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
             <MiniStat value={String(members.length)} label="Members" icon={Users} />
             <MiniStat value={String(departments.length)} label="Departments" icon={LayoutGrid} />
-            <MiniStat value="0" label="Assessments" icon={Building2} note="Coming soon" />
+            <MiniStat value="—" label="Assessments" icon={Building2} note="Not available yet" />
           </div>
         </div>
 
         {/* Side info */}
-        <div className="rounded-2xl border border-surface-800/60 bg-surface-900/80 p-6">
+        <div className="rounded-2xl border border-surface-700/60 bg-surface-900/80 p-5 sm:p-6">
           <h3 className="text-sm font-semibold text-white mb-4">Quick Info</h3>
           <div className="space-y-3 text-sm">
             <div>
-              <p className="text-xs text-slate-500 uppercase tracking-wide font-medium">Organization ID</p>
-              <p className="text-slate-300 font-mono text-xs mt-1 break-all">{org?.id ?? '—'}</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Organization ID</p>
+              <p className="mt-1 break-all font-mono text-sm text-slate-200">{org?.id ?? '—'}</p>
             </div>
             <div>
-              <p className="text-xs text-slate-500 uppercase tracking-wide font-medium">Plan</p>
-              <p className="text-slate-300 mt-1">Free Tier</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Plan</p>
+              <p className="mt-1 text-slate-200">Free Tier</p>
             </div>
             <div>
-              <p className="text-xs text-slate-500 uppercase tracking-wide font-medium">Compliance Status</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Compliance Status</p>
               <span className="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-400 border border-amber-500/25">
                 Not assessed
               </span>
@@ -88,11 +88,11 @@ export default async function OrganizationPage() {
 
 function InfoRow({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string }) {
   return (
-    <div className="flex items-start gap-3 p-3 rounded-xl bg-surface-800/30 border border-surface-700/30">
-      <Icon className="h-4 w-4 text-slate-500 mt-0.5 flex-shrink-0" />
+    <div className="flex items-start gap-3 rounded-xl border border-surface-700/50 bg-surface-800/40 p-3">
+      <Icon className="mt-0.5 h-4 w-4 flex-shrink-0 text-slate-400" aria-hidden />
       <div>
-        <p className="text-xs text-slate-500 font-medium">{label}</p>
-        <p className="text-sm text-white mt-0.5">{value}</p>
+        <p className="text-xs font-medium text-slate-400">{label}</p>
+        <p className="mt-1 break-words text-sm font-medium text-white">{value}</p>
       </div>
     </div>
   );
@@ -110,12 +110,12 @@ function MiniStat({
   note?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-surface-800/60 bg-surface-900/80 p-4 text-center">
+    <div className="rounded-2xl border border-surface-700/60 bg-surface-900/80 p-4 text-center">
       <div className="flex justify-center mb-2">
-        <Icon className="h-4 w-4 text-slate-500" />
+        <Icon className="h-4 w-4 text-slate-400" aria-hidden />
       </div>
       <p className="text-2xl font-bold text-white font-display">{value}</p>
-      <p className="text-xs text-slate-500 mt-0.5">{note ?? label}</p>
+      <p className="mt-1 text-sm text-slate-300">{note ?? label}</p>
     </div>
   );
 }
